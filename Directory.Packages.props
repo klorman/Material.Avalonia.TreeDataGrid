@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <AvaloniaVersion>12.0.0</AvaloniaVersion>
+    <MaterialAvaloniaVersion>3.18.0</MaterialAvaloniaVersion>
+    <TreeDataGridVersion>12.0.0</TreeDataGridVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Material.Avalonia" Version="$(MaterialAvaloniaVersion)" />
+    <PackageVersion Include="TreeDataGrid" Version="$(TreeDataGridVersion)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Material.Avalonia.TreeDataGrid.Demo.ViewModels"
+        x:Class="Material.Avalonia.TreeDataGrid.Demo.Views.MainWindow"
+        Width="1120"
+        Height="720"
+        MinWidth="760"
+        MinHeight="520"
+        Title="Material.Avalonia.TreeDataGrid Demo">
+  <Design.DataContext>
+    <vm:MainWindowViewModel />
+  </Design.DataContext>
+
+  <Grid RowDefinitions="Auto,*" Margin="24" RowSpacing="16">
+    <StackPanel Spacing="4">
+      <TextBlock Text="Material.Avalonia.TreeDataGrid"
+                 FontSize="24"
+                 FontWeight="SemiBold" />
+      <TextBlock Text="The same Material styles applied to old source-based API and new Avalonia 12 XAML columns."
+                 Opacity="0.72" />
+    </StackPanel>
+
+    <TabControl Grid.Row="1">
+      <TabItem Header="Old API - Flat">
+        <Border Margin="0 16 0 0"
+                BorderBrush="{DynamicResource MaterialDividerBrush}"
+                BorderThickness="1"
+                CornerRadius="4">
+          <TreeDataGrid Source="{Binding OldFlatSource}" />
+        </Border>
+      </TabItem>
+
+      <TabItem Header="Old API - Hierarchical">
+        <Border Margin="0 16 0 0"
+                BorderBrush="{DynamicResource MaterialDividerBrush}"
+                BorderThickness="1"
+                CornerRadius="4">
+          <TreeDataGrid Source="{Binding OldHierarchicalSource}" />
+        </Border>
+      </TabItem>
+
+      <TabItem Header="Avalonia 12 XAML API">
+        <Grid Margin="0 16 0 0"
+              RowDefinitions="Auto,*,Auto,*"
+              RowSpacing="12">
+          <TextBlock Text="Flat items with declarative XAML columns"
+                     FontWeight="SemiBold" />
+          <Border Grid.Row="1"
+                  BorderBrush="{DynamicResource MaterialDividerBrush}"
+                  BorderThickness="1"
+                  CornerRadius="4">
+            <TreeDataGrid ItemsSource="{Binding People}">
+              <TreeDataGridTextColumn Header="First name"
+                                      Binding="{Binding FirstName}"
+                                      Width="180" />
+              <TreeDataGridTextColumn Header="Last name"
+                                      Binding="{Binding LastName}"
+                                      Width="180" />
+              <TreeDataGridTextColumn Header="Age"
+                                      Binding="{Binding Age}"
+                                      TextAlignment="Right"
+                                      Width="80" />
+              <TreeDataGridTextColumn Header="City"
+                                      Binding="{Binding City}"
+                                      Width="*" />
+              <TreeDataGridCheckBoxColumn Header="Active"
+                                          Binding="{Binding IsActive}"
+                                          Width="96" />
+            </TreeDataGrid>
+          </Border>
+
+          <TextBlock Grid.Row="2"
+                     Text="Hierarchical items with declarative XAML columns"
+                     FontWeight="SemiBold" />
+          <Border Grid.Row="3"
+                  BorderBrush="{DynamicResource MaterialDividerBrush}"
+                  BorderThickness="1"
+                  CornerRadius="4">
+            <TreeDataGrid ItemsSource="{Binding FileTree}">
+              <TreeDataGridHierarchicalExpanderColumn ChildrenBinding="{Binding Children}">
+                <TreeDataGridTextColumn Header="Name"
+                                        Binding="{Binding Name}"
+                                        Width="*" />
+              </TreeDataGridHierarchicalExpanderColumn>
+              <TreeDataGridTextColumn Header="Kind"
+                                      Binding="{Binding Kind}"
+                                      Width="140" />
+              <TreeDataGridTextColumn Header="Size"
+                                      Binding="{Binding Size}"
+                                      TextAlignment="Right"
+                                      Width="120" />
+            </TreeDataGrid>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</Window>

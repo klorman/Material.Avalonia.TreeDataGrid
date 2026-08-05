@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="samples/Material.Avalonia.TreeDataGrid.Demo/Material.Avalonia.TreeDataGrid.Demo.csproj" />
+  </Folder>
+  <Project Path="src/Material.Avalonia.TreeDataGrid/Material.Avalonia.TreeDataGrid.csproj" />
+</Solution>

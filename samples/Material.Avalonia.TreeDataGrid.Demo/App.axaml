@@ -1,0 +1,11 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:Material.Styles.Themes;assembly=Material.Styles"
+             xmlns:treeDataGrid="clr-namespace:Material.Avalonia.TreeDataGrid;assembly=Material.Avalonia.TreeDataGrid"
+             x:Class="Material.Avalonia.TreeDataGrid.Demo.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <themes:MaterialTheme BaseTheme="Light" PrimaryColor="Purple" SecondaryColor="Lime" />
+    <treeDataGrid:MaterialTreeDataGridStyles />
+  </Application.Styles>
+</Application>
